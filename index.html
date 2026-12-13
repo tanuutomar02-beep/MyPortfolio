@@ -1,324 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | Developer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tanu Tomar — Computer Science Engineering student, programmer and web development enthusiast.">
+  <title>Tanu Tomar | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#home">TT<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+    </nav>
+  </header>
 
-    <!-- Navbar -->
-    <header>
-        <nav class="navbar">
-
-            <a href="#home" class="logo">MyPortfolio.</a>
-
-            <button class="menu-btn" id="menuBtn"
-                aria-label="Open navigation" aria-expanded="false">
-                ☰
-            </button>
-
-            <button id="themeBtn" class="theme-btn"
-                aria-label="Toggle color theme">
-                ☀️
-            </button>
-
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#achievements">Achievements</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-
-        </nav>
-    </header>
-
-
-    <!-- Home Section -->
-    <section id="home" class="hero">
-
-        <div class="hero-content">
-
-            <p class="hello">HELLO, I'M</p>
-
-            <h1> TANU TOMAR </h1>
-
-            <h2>Computer Science Student</h2>
-
-            <p class="description">
-                I am a passionate Computer Science Engineering student
-                who loves learning new technologies and building
-                creative web projects.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn">View My Work</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
-            </div>
-
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> COMPUTER SCIENCE ENGINEERING STUDENT</p>
+        <h1>Hi, I'm <span>Tanu Tomar</span></h1>
+        <h2>Turning ideas into code,<br><span class="typed" id="typedText">and code into innovation.</span></h2>
+        <p class="intro">I’m a Computer Science Engineering student interested in programming, web development and technology. I enjoy learning new skills and turning ideas into practical projects.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work <span>↗️</span></a>
+          <a class="button outline" href="#contact">Let's connect</a>
+          <a class="button text-button" href="assets/resume.pdf" download>Download resume ↓</a>
         </div>
-
-        <div class="hero-image">
-            <img src=".profile.jpeg.jpeg"
-                alt="My Profile"
-                class="profile-photo">
-        </div>
-
-    </section>
-    <!-- Home Section Ends Here -->
-
-
-    <!-- About Section -->
-    <section id="about" class="section">
-
-        <p class="small-title">GET TO KNOW ME</p>
-
-        <h2 class="section-title">About Me</h2>
-
-        <div class="about-content">
-
-            <div>
-                <h3>Who Am I?</h3>
-
-                <p>
-                    I am a Computer Science Engineering student.
-                    I am interested in Web Development, Programming
-                    and Technology.
-
-                    My goal is to improve my technical skills,
-                    create real-world projects and become a
-                    successful software developer.
-                </p>
-            </div>
-
-        </div>
-
+        <div class="quick-facts"><span>B.Tech · CSE</span><span>Programming</span><span>Web development</span></div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="photo-orbit"></div>
+        <div class="photo-wrap"><img src="assets/profile.jpg" alt="Portrait of Tanu Tomar"></div>
+        <div class="floating-note"><span class="note-icon">✦</span><span><b>Curious mind.</b><small>Always learning & building.</small></span></div>
+        <span class="decor decor-one">✳️</span><span class="decor decor-two">+</span>
+      </div>
     </section>
 
-
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-
-        <p class="small-title">WHAT I KNOW</p>
-
-        <h2 class="section-title">My Skills</h2>
-
-        <div class="skills-container">
-
-            <div class="skill-card">HTML</div>
-            <div class="skill-card">CSS</div>
-            <div class="skill-card">JavaScript</div>
-            <div class="skill-card">C</div>
-            <div class="skill-card">C++</div>
-            <div class="skill-card">DSA</div>
-            <div class="skill-card">Problem Solving</div>
-            <div class="skill-card">Teamwork</div>
-
+    <section class="section container" id="about">
+      <div class="section-heading reveal"><p class="eyebrow">01 — A LITTLE ABOUT ME</p><h2>Curious by nature.<br><span>Driven by technology.</span></h2></div>
+      <div class="about-layout">
+        <p class="about-lead reveal">I’m Tanu Tomar, a Computer Science Engineering student building my foundation in programming and web development.</p>
+        <div class="about-panel reveal">
+          <p>I’m interested in how technology can solve everyday problems. I enjoy exploring new tools, strengthening my coding fundamentals and working on projects that help me learn through practice.</p>
+          <div class="fact-grid">
+            <div><small>EDUCATION</small><b>B.Tech in CSE</b></div>
+            <div><small>FOCUS</small><b>Programming & web</b></div>
+            <div><small>INTEREST</small><b>Technology</b></div>
+            <div><small>MINDSET</small><b>Learn by building</b></div>
+          </div>
         </div>
-
+      </div>
     </section>
 
-
-    <!-- Education Section -->
-    <section id="education" class="section">
-
-        <p class="small-title">MY QUALIFICATION</p>
-
-        <h2 class="section-title">Education</h2>
-
-        <div class="education-card">
-
-            <h3>Bachelor of Technology (B.Tech)</h3>
-
-            <p>Computer Science Engineering</p>
-            <p>RGPV University</p>
-            <p>Currently Pursuing</p>
-
-        </div>
-
+    <section class="section container" id="skills">
+      <div class="section-heading reveal"><p class="eyebrow">02 — MY TOOLKIT</p><h2>Skills & <span>technologies.</span></h2><p class="section-desc">The tools and topics I’m learning and practising.</p></div>
+      <div class="skill-grid">
+        <article class="skill-card reveal"><span class="skill-mark">C</span><h3>C Programming</h3><p>Programming fundamentals and logical thinking.</p></article>
+        <article class="skill-card reveal"><span class="skill-mark">C++</span><h3>C++</h3><p>Core programming concepts and problem solving.</p></article>
+        <article class="skill-card reveal"><span class="skill-mark">&lt;/&gt;</span><h3>HTML</h3><p>Building structured web pages.</p></article>
+        <article class="skill-card reveal"><span class="skill-mark">#</span><h3>CSS</h3><p>Styling responsive and engaging interfaces.</p></article>
+        <article class="skill-card reveal"><span class="skill-mark">JS</span><h3>JavaScript</h3><p>Adding behaviour and interactivity to websites.</p></article>
+        <article class="skill-card reveal"><span class="skill-mark">WEB</span><h3>Web Development</h3><p>Bringing design and code together.</p></article>
+      </div>
     </section>
 
-
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-
-        <p class="small-title">MY RECENT WORK</p>
-
-        <h2 class="section-title">My Projects</h2>
-
-        <div class="projects-container">
-
-            <!-- Project 1 -->
-            <div class="project-card">
-
-                <div class="project-icon">🌾</div>
-
-                <h3>KisanQueue</h3>
-
-                <p>
-                    A farmer procurement management platform
-                    designed to help farmers book slots and
-                    track their queue status.
-                </p>
-
-                <span>HTML | CSS | JavaScript</span>
-
-                <div class="project-links">
-                    <a href="https://github.com/YOUR_USERNAME/PROJECT"
-                        target="_blank" rel="noopener noreferrer">
-                        GitHub Code
-                    </a>
-
-                    <a href="https://YOUR-LIVE-DEMO-LINK"
-                        target="_blank" rel="noopener noreferrer">
-                        Live Demo
-                    </a>
-                </div>
-
-            </div>
-
-
-            <!-- Project 2 -->
-            <div class="project-card">
-
-                <div class="project-icon">🌐</div>
-
-                <h3>Personal Portfolio</h3>
-
-                <p>
-                    A personal website to showcase my skills,
-                    education, projects and achievements.
-                </p>
-
-                <span>HTML | CSS | JavaScript</span>
-
-            </div>
-
-
-            <!-- Project 3 -->
-            <div class="project-card">
-
-                <div class="project-icon">💻</div>
-
-                <h3>My Next Project</h3>
-
-                <p>
-                    More exciting projects coming soon.
-                </p>
-
-                <span>Learning & Building</span>
-
-            </div>
-
-        </div>
-
+    <section class="section container" id="projects">
+      <div class="section-heading reveal"><p class="eyebrow">03 — SELECTED WORK</p><h2>Things I’m <span>building.</span></h2><p class="section-desc">A few projects and learning ideas from my journey.</p></div>
+      <div class="project-grid">
+        <article class="project-card featured reveal"><div class="project-top"><span>01 / ACADEMIC PROJECT</span><span class="project-symbol">↗️</span></div><h3>KisanQueue</h3><p>A digital queue-management concept designed to help reduce farmers’ waiting time at procurement centres.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/tanuutomar02-beep" target="_blank" rel="noreferrer">Explore on GitHub ↗️</a></article>
+        <article class="project-card reveal"><div class="project-top"><span>02 / PERSONAL PROJECT</span><span class="project-symbol">✳️</span></div><h3>Personal Portfolio</h3><p>A personal website to introduce myself and showcase my skills, projects and learning journey.</p><div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/tanuutomar02-beep/MyPortfolio" target="_blank" rel="noreferrer">Explore on GitHub ↗️</a></article>
+        <article class="project-card reveal"><div class="project-top"><span>03 / LEARNING CONCEPT</span><span class="project-symbol">⌘</span></div><h3>Programming practice</h3><p>Small exercises and experiments to strengthen programming fundamentals and problem-solving skills.</p><div class="chips"><span>C</span><span>C++</span><span>Logic</span></div><a class="project-link" href="https://github.com/tanuutomar02-beep" target="_blank" rel="noreferrer">Visit GitHub ↗️</a></article>
+      </div>
     </section>
 
-
-    <!-- Achievements Section -->
-    <section id="achievements" class="section">
-
-        <p class="small-title">MY JOURNEY</p>
-
-        <h2 class="section-title">Achievements</h2>
-
-        <div class="education-card">
-
-            <h3>Hackathon Participation</h3>
-
-            <p>Tech Titans - Student Project Team</p>
-
-            <p>Interested in innovation and teamwork.</p>
-
-        </div>
-
+    <section class="section container" id="education">
+      <div class="section-heading reveal"><p class="eyebrow">04 — LEARNING JOURNEY</p><h2>Education & <span>growth.</span></h2></div>
+      <div class="timeline reveal"><div class="timeline-dot"></div><div><small>UNDERGRADUATE</small><h3>Bachelor of Technology</h3><p class="timeline-sub">Computer Science Engineering</p><p>Currently pursuing B.Tech in Computer Science Engineering and developing knowledge of programming, web technologies and core computer science concepts.</p></div></div>
     </section>
 
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-
-        <p class="small-title">LET'S CONNECT</p>
-
-        <h2 class="section-title">Contact Me</h2>
-
-        <div class="contact-card">
-
-            <h3>Send Me a Message</h3>
-
-            <form id="contactForm">
-
-                <label for="visitorName">Your Name</label>
-
-                <input
-                    type="text"
-                    id="visitorName"
-                    placeholder="Enter your name"
-                    required
-                >
-
-                <label for="visitorEmail">Your Email</label>
-
-                <input
-                    type="email"
-                    id="visitorEmail"
-                    placeholder="Enter your email"
-                    required
-                >
-
-                <label for="visitorMessage">Your Message</label>
-
-                <textarea
-                    id="visitorMessage"
-                    rows="5"
-                    placeholder="Write your message..."
-                    required
-                ></textarea>
-
-                <button type="submit" class="btn">
-                    Send Message
-                </button>
-
-            </form>
-
-
-            <div class="social-links">
-
-                <a href="https://github.com/YOUR_USERNAME"
-                    target="_blank" rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-                <a href="https://linkedin.com/in/YOUR_USERNAME"
-                    target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                </a>
-
-            </div>
-
-        </div>
-
+    <section class="section container" id="highlights">
+      <div class="section-heading reveal"><p class="eyebrow">05 — BEYOND THE CODE</p><h2>Learning, teamwork <span>& initiative.</span></h2></div>
+      <div class="highlight-grid">
+        <article class="highlight reveal"><span>01</span><h3>Teamwork</h3><p>Learning to collaborate and contribute to shared project goals.</p></article>
+        <article class="highlight reveal"><span>02</span><h3>Leadership</h3><p>Taking initiative, staying organised and supporting a team.</p></article>
+        <article class="highlight reveal"><span>03</span><h3>Continuous learning</h3><p>Improving technical skills through practice and experimentation.</p></article>
+      </div>
+      <p class="small-note">Add verified certificates, awards and experience here as you earn them.</p>
     </section>
 
+    <section class="section container contact-section" id="contact">
+      <div class="contact-banner reveal">
+        <div><p class="eyebrow">06 — GET IN TOUCH</p><h2>Have an idea?<br><span>Let’s talk.</span></h2><p>I’m open to connecting, learning and discussing interesting projects.</p>
+          <div class="social-links"><a href="https://github.com/tanuutomar02-beep/MyPortfolio" target="_blank" rel="noreferrer">GitHub ↗️</a><a href="https://www.linkedin.com/in/tanu-tomar-aab3bb392" target="_blank" rel="noreferrer">LinkedIn ↗️</a></div>
+        </div>
+        <form id="contactForm" class="contact-form">
+          <label>Your name<input name="name" type="text" placeholder="Enter your name" required></label>
+          <label>Your email<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Message<textarea name="message" rows="4" placeholder="Write your message..." required></textarea></label>
+          <button class="button primary" type="submit">Send message <span>↗️</span></button>
+          <p class="form-hint" id="formHint">This opens your email app with the message prepared.</p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-
-        <p>
-            © <span id="year"></span> Your Name | All Rights Reserved.
-        </p>
-
-    </footer>
-
-
-    <!-- JavaScript -->
-    <script src="script.js"></script>
-
+  <footer class="footer"><a class="brand" href="#home">TT<span>.</span></a><p>Turning ideas into code, and code into innovation.</p><small>© <span id="year"></span> Tanu Tomar. Built with curiosity.</small></footer>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
 </body>
 </html>

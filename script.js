@@ -1,75 +1,113 @@
 
-// Select HTML elements
-const menuBtn = document.getElementById("menuBtn");
+const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-const themeBtn = document.getElementById("themeBtn");
+const themeToggle = document.getElementById("themeToggle");
+const backTop = document.getElementById("backTop");
 
-// Mobile Navigation
-menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
+// Mobile Menu Toggle
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
 
-    const isOpen = navLinks.classList.contains("active");
-
-    menuBtn.textContent = isOpen ? "✕" : "☰";
-    menuBtn.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "×" : "☰";
 });
 
 // Close menu after clicking a link
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("active");
-        menuBtn.textContent = "☰";
-        menuBtn.setAttribute("aria-expanded", "false");
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// Dark Mode Toggle
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  const dark = document.body.classList.contains("dark");
+
+  themeToggle.textContent = dark ? "☀️" : "☾";
+
+  try {
+    localStorage.setItem(
+      "portfolio-theme",
+      dark ? "dark" : "light"
+    );
+  } catch (_) {}
+});
+
+// Load Saved Theme
+try {
+  if (localStorage.getItem("portfolio-theme") === "dark") {
+    document.body.classList.add("dark");
+    themeToggle.textContent = "☀️";
+  }
+} catch (_) {}
+
+// Scroll Reveal Animation
+const revealObserver = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
     });
+  },
+  { threshold: 0.12 }
+);
+
+document.querySelectorAll(".reveal").forEach(el => {
+  revealObserver.observe(el);
 });
 
-// Dark and Light Theme
-themeBtn.addEventListener("click", function() {
-    document.body.classList.toggle("light-mode");
-
-    const isLight = document.body.classList.contains("light-mode");
-
-    themeBtn.textContent = isLight ? "🌙" : "☀️";
-
-    localStorage.setItem("portfolioTheme", isLight ? "light" : "dark");
+// Back To Top Button
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("visible", window.scrollY > 500);
 });
 
-// Remember selected theme
-const savedTheme = localStorage.getItem("portfolioTheme");
+backTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
 
-if (savedTheme === "light") {
-    document.body.classList.add("light-mode");
-    themeBtn.textContent = "🌙";
-}
-
-// Automatically update year
+// Dynamic Copyright Year
 document.getElementById("year").textContent =
-    new Date().getFullYear();
+  new Date().getFullYear();
+
+// Contact Email
+const CONTACT_EMAIL = "tanuutomar02@gmail.com";
 
 // Contact Form
-const contactForm = document.getElementById("contactForm");
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-contactForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
 
-    const name = document.getElementById("visitorName").value.trim();
-    const email = document.getElementById("visitorEmail").value.trim();
-    const message = document.getElementById("visitorMessage").value.trim();
+  const subject = encodeURIComponent(
+    "Portfolio contact from " + data.get("name")
+  );
 
-    if (!name || !email || !message) {
-        alert("Please fill all the fields.");
-        return;
-    }
+  const body = encodeURIComponent(
+    "Name: " + data.get("name") +
+    "\nEmail: " + data.get("email") +
+    "\n\nMessage:\n" + data.get("message")
+  );
 
-    const subject = encodeURIComponent("Portfolio Contact - " + name);
+  if (!CONTACT_EMAIL || CONTACT_EMAIL === "REPLACE_WITH_CONFIRMED_EMAIL") {
+    document.getElementById("formHint").textContent =
+      "Please add your correct email address in script.js.";
+    return;
+  }
 
-    const body = encodeURIComponent(
-        "Name: " + name +
-        "\nEmail: " + email +
-        "\n\nMessage:\n" + message
-    );
+  // Open Email App
+  window.location.href =
+    `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
-    window.location.href =
-        "mailto:yourmail@gmail.com?subject=" + subject +
-        "&body=" + body;
+  document.getElementById("formHint").textContent =
+    "Your email app should open with the message ready to send.";
 });
